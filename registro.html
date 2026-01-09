@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario | ChimaLabora</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card" style="max-width: 700px;">
+            <header class="brand-header">
+                <h1 class="brand-title">Únete a ChimaLabora</h1>
+                <p class="brand-subtitle">Selecciona tu perfil para comenzar</p>
+            </header>
+
+            <div class="form-group" id="roleSelectorGroup">
+                <label class="form-label">¿Cómo deseas registrarte?</label>
+                <div class="role-selection-container">
+                    <div class="role-option" id="optCandidato" onclick="selectRole('Candidato')">
+                        <span class="role-icon">👤</span>
+                        <h3>Postulante</h3>
+                        <p>Busco oportunidades laborales</p>
+                    </div>
+                    <div class="role-option" id="optEmpleador" onclick="selectRole('Empleador')">
+                        <span class="role-icon">🏢</span>
+                        <h3>Empleador</h3>
+                        <p>Quiero publicar vacantes</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="registroForm" class="hidden" action="guardar_registro.php" method="POST">
+                
+                <input type="hidden" id="selectedRole" name="rol" value="">
+
+                <h3 style="text-align: left; margin: 1.5rem 0 1rem; color: var(--color-primary);">Datos de Acceso</h3>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="nombre" class="form-label">Nombre(s)</label>
+                        <input type="text" id="nombre" name="nombre" class="form-input" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="apellidos" class="form-label">Apellidos</label>
+                        <input type="text" id="apellidos" name="apellidos" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email_reg" class="form-label">Correo Electrónico</label>
+                    <input type="email" id="email_reg" name="email" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono" class="form-label">Teléfono / Celular</label>
+                    <input type="tel" id="telefono" name="telefono" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password_reg" class="form-label">Contraseña</label>
+                    <input type="password" id="password_reg" name="password" class="form-input" required minlength="8">
+                    <small style="color: var(--color-text-muted);">Mínimo 8 caracteres.</small>
+                </div>
+
+                <div id="fieldsCandidato" class="hidden">
+                    <h3 style="text-align: left; margin: 1.5rem 0 1rem; color: var(--color-primary);">Perfil del Candidato</h3>
+                    <div class="form-group">
+                        <label for="curp" class="form-label">CURP</label>
+                        <input type="text" id="curp" name="curp" class="form-input" placeholder="Clave Única" maxlength="18">
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="fecha_nac" class="form-label">Fecha de Nacimiento</label>
+                            <input type="date" id="fecha_nac" name="fecha_nacimiento" class="form-input">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="genero" class="form-label">Género</label>
+                            <select id="genero" name="genero" class="form-select">
+                                <option value="">Seleccionar...</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="nivel_estudio" class="form-label">Grado de Estudios</label>
+                        <select id="nivel_estudio" name="nivel_estudio" class="form-select">
+                            <option value="Secundaria">Secundaria</option>
+                            <option value="Bachillerato">Bachillerato</option>
+                            <option value="Licenciatura">Licenciatura</option>
+                            <option value="Posgrado">Posgrado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="fieldsEmpleador" class="hidden">
+                    <h3 style="text-align: left; margin: 1.5rem 0 1rem; color: var(--color-primary);">Datos de la Empresa</h3>
+                    <div class="form-group">
+                        <label for="nombre_empresa" class="form-label">Razón Social</label>
+                        <input type="text" id="nombre_empresa" name="nombre_empresa" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="rfc" class="form-label">RFC</label>
+                        <input type="text" id="rfc" name="rfc" class="form-input" placeholder="RFC" maxlength="13">
+                    </div>
+                    <div class="form-group">
+                        <label for="direccion_empresa" class="form-label">Dirección Física</label>
+                        <input type="text" id="direccion_empresa" name="direccion_empresa" class="form-input">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem;">
+                    Completar Registro
+                </button>
+            </form>
+            
+            <div style="margin-top: 1.5rem;">
+                <a href="login.html" style="color: var(--color-primary); text-decoration: none;">
+                    ← Volver al inicio de sesión
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectRole(role) {
+            // Visual
+            document.getElementById('optCandidato').classList.remove('active');
+            document.getElementById('optEmpleador').classList.remove('active');
+            if(role === 'Candidato') {
+                document.getElementById('optCandidato').classList.add('active');
+            } else {
+                document.getElementById('optEmpleador').classList.add('active');
+            }
+
+            // Lógica
+            document.getElementById('selectedRole').value = role;
+            document.getElementById('registroForm').classList.remove('hidden');
+            
+            const fieldsCandidato = document.getElementById('fieldsCandidato');
+            const fieldsEmpleador = document.getElementById('fieldsEmpleador');
+            const inputCurp = document.getElementById('curp');
+            const inputEmpresa = document.getElementById('nombre_empresa');
+            const inputRfc = document.getElementById('rfc');
+
+            if (role === 'Candidato') {
+                fieldsCandidato.classList.remove('hidden');
+                fieldsEmpleador.classList.add('hidden');
+                inputCurp.required = true;
+                inputEmpresa.required = false;
+                inputRfc.required = false;
+            } else {
+                fieldsCandidato.classList.add('hidden');
+                fieldsEmpleador.classList.remove('hidden');
+                inputCurp.required = false;
+                inputEmpresa.required = true;
+                inputRfc.required = true;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+/* ==========================================================================
+   ARCHIVO: styles.css
+   DESCRIPCIÓN: Estilos globales para ChimaLabora
+   DISEÑO: Basado en maquetas Miro (Tonos Azules/Blancos) - Ref: 
+   ========================================================================== */
+
+:root {
+    /* Paleta de Colores Institucional */
+    --color-primary: #0056b3;      /* Azul fuerte para acciones principales */
+    --color-primary-dark: #004494; /* Hover state */
+    --color-secondary: #e6f0fa;    /* Azul muy claro para fondos */
+    --color-accent: #ffffff;       /* Blanco puro */
+    --color-text-main: #333333;    /* Gris oscuro para lectura */
+    --color-text-muted: #666666;   /* Gris medio para etiquetas */
+    --color-border: #cccccc;       /* Bordes sutiles */
+    --color-success: #28a745;      /* Feedback positivo */
+    --color-error: #dc3545;        /* Feedback negativo */
+    
+    /* Tipografía */
+    --font-main: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    --radius-standard: 8px;
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-secondary);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Contenedores de Autenticación (Centrados en pantalla) */
+.auth-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.auth-card {
+    background-color: var(--color-accent);
+    padding: 2.5rem;
+    border-radius: var(--radius-standard);
+    box-shadow: var(--shadow-card);
+    width: 100%;
+    max-width: 500px; /* Ancho máximo para legibilidad */
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* Encabezados y Logotipo */
+.brand-header {
+    margin-bottom: 2rem;
+}
+
+.brand-title {
+    color: var(--color-primary);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Elementos de Formulario */
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    font-size: 0.95rem;
+}
+
+.form-input,.form-select {
+    width: 100%;
+    padding: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-standard);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus,.form-select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+}
+
+/* Botones (Jerarquía Visual) */
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: var(--radius-standard);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-accent);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    margin-top: 1rem;
+}
+
+.btn-outline:hover {
+    background-color: var(--color-secondary);
+}
+
+/* Selector de Roles (Tarjetas interactivas) */
+.role-selection-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.role-option {
+    flex: 1;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-standard);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.role-option:hover,.role-option.active {
+    border-color: var(--color-primary);
+    background-color: rgba(0, 86, 179, 0.05);
+}
+
+.role-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* Utilidades de visibilidad */
+.hidden {
+    display: none;
+}
+
+/* Responsividad para móviles */
+@media (max-width: 480px) {
+   .auth-card {
+        padding: 1.5rem;
+    }
+    
+   .role-selection-container {
+        flex-direction: column;
+    }
+}
